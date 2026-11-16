@@ -42,6 +42,32 @@
       <p><strong>Installing an update:</strong> create a backup (Settings → Backup), then on the server set <code>NETDOC_VERSION=</code> in the <code>.env</code> file to the new version and run <code>docker compose pull &amp;&amp; docker compose up -d</code>. The database is upgraded automatically on startup. Details are in <code>INSTALLATION.md</code> inside the installation package.</p>
     </div>
 
+    <h2 id="v1-7-0">NetDoc 1.7.0 <small style="font-weight:400;color:var(--dim);font-size:.75em">· <time datetime="2026-11-16">16 November 2026</time></small></h2>
+    <h3>New</h3>
+    <ul>
+      <li><strong>Emergency package for a USB stick.</strong> Under Emergency handbook → "Emergency package" (admins only) NetDoc builds a ZIP for when the server is gone: a PDF with the complete documentation – locations, racks, patch panels, outlets, floor plans, every device with switch graphic and port list including the cable path, credentials with passwords, password manager, contracts, contacts, employees, knowledge articles, with links and bookmarks; attachments are embedded in the PDF. Plus a backup including the key and instructions. PDF and backup are protected by a passphrase that NetDoc generates and shows only once. Optional monthly reminder.</li>
+      <li><strong>Restore on a new server.</strong> A freshly installed NetDoc offers "Restore from backup / emergency package" on the setup page. Upload a backup with key, enter the passphrase – NetDoc takes over data and key and restarts; afterwards the previous sign-ins work.</li>
+      <li><strong>Tables in the editor.</strong> Notes and knowledge articles can contain tables (also in the PDF). Pasted Markdown is converted automatically; Ctrl+Shift+V pastes it unchanged.</li>
+    </ul>
+    <h3>Improved</h3>
+    <ul>
+      <li><strong>Confirming sensitive actions.</strong> Emergency handbook with passwords, emergency package and restoring foreign backups now need only one factor: the authenticator code, otherwise the password, for Microsoft accounts a fresh Microsoft sign-in. The confirmation lasts 15 minutes.</li>
+      <li>Emergency handbook with passwords: NetDoc now generates the PDF password itself and shows it for writing down or printing.</li>
+      <li>Emergency handbook: newly added sections (e.g. responsibilities) are preselected automatically.</li>
+      <li>Attachments may be up to 100 MB (previously 10 MB), configurable via <code>ATTACHMENT_MAX_MB</code>.</li>
+      <li>Creating a password for another person: either private or in that person's "My vault".</li>
+    </ul>
+    <h3>Fixed</h3>
+    <ul>
+      <li>Emergency handbook with passwords: links in the table of contents and the document did not work in the password-protected PDF.</li>
+      <li>Pasted text with Windows or network paths (<code>\\server\share</code>) lost its backslashes.</li>
+    </ul>
+    <h3>Update notes</h3>
+    <ul>
+      <li>Please create a backup first (Settings → Backup). The database is only extended.</li>
+      <li>Behind nginx or IIS as reverse proxy, raise their upload limit so larger attachments get through (INSTALLATION.md → HTTPS).</li>
+    </ul>
+
     <h2 id="v1-6-0">NetDoc 1.6.0 <small style="font-weight:400;color:var(--dim);font-size:.75em">· <time datetime="2026-11-06">6 November 2026</time></small></h2>
     <h3>New</h3>
     <ul>
