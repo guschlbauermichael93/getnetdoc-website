@@ -42,6 +42,26 @@
       <p><strong>Installing an update:</strong> create a backup (Settings → Backup), then on the server set <code>NETDOC_VERSION=</code> in the <code>.env</code> file to the new version and run <code>docker compose pull &amp;&amp; docker compose up -d</code>. The database is upgraded automatically on startup. Details are in <code>INSTALLATION.md</code> inside the installation package.</p>
     </div>
 
+    <h2 id="v1-8-0">NetDoc 1.8.0 <small style="font-weight:400;color:var(--dim);font-size:.75em">· <time datetime="2026-12-04">4 December 2026</time></small></h2>
+    <h3>New</h3>
+    <ul>
+      <li><strong>Remote access.</strong> Under “Remote access” you record who gets onto which system and how – inbound or outbound: type (VPN client, site-to-site VPN, remote support tool, portal …), company, tool, what the access goes through (firewall, jump host, with interface/IP) and where it leads (devices, software, VLANs, networks with ports), plus the credentials, whether the access is always open or only enabled on request, and a free-text procedure. For site-to-site VPNs you can store the peer address and pre-shared key; only users with the right permission can see the PSK, and every reveal is logged. Expiry date and review interval create reminders automatically. Remote access entries appear on devices, software, companies and VLANs, in search, in exports and in the emergency handbook.</li>
+      <li><strong>Port forwarding (NAT).</strong> Document on a firewall what is reachable from outside: external address and port, internal target device or IP, optionally the allowed sources. Without a source the rule is “open to the internet” and highlighted in red. Overview under Network → Port forwarding with its own filter; the target device shows “Reachable from outside”. With review reminder, export and an emergency handbook section.</li>
+      <li><strong>Companies.</strong> Suppliers are now called “Companies” and have their own page. Contacts can be assigned to a company; contracts and remote access entries automatically show the people of the related company. The company page also lists the devices and software it manufactures.</li>
+      <li><strong>Device groups: “Managed by software”.</strong> A group (e.g. all ESXi hosts) can be assigned a management software such as vCenter; devices without their own setting inherit it. The software page shows the managed devices and groups.</li>
+    </ul>
+    <h3>Improved</h3>
+    <ul>
+      <li>Device page: with “Show empty” turned off, empty sections are now really hidden – including network, notes and “Issued to”. A hint at the bottom shows them when needed.</li>
+      <li>VLANs: the description is shown in the list, the side panel and on the detail page.</li>
+      <li>Licenses: notes are shown as a column in the overview.</li>
+    </ul>
+    <h3>Update notes</h3>
+    <ul>
+      <li>Please create a backup first (Settings → Backup). The database is only extended.</li>
+      <li>Admins get the new “Remote access” permissions (including “Show PSK”) automatically. Existing user groups do not – not even those with “Full access” – assign them under User groups if needed.</li>
+    </ul>
+
     <h2 id="v1-7-0">NetDoc 1.7.0 <small style="font-weight:400;color:var(--dim);font-size:.75em">· <time datetime="2026-11-16">16 November 2026</time></small></h2>
     <h3>New</h3>
     <ul>
